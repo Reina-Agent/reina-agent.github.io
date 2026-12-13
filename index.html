@@ -1,0 +1,920 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Reina — 开源桌面 AI 智能体</title>
+  <meta
+    name="description"
+    content="Reina 是开源桌面 AI 智能体：工作区持续会话、多智能体 DAG 协作、MCP 与 Skills 市场、自带模型与 API Key，完全运行在本机。"
+  />
+  <meta name="theme-color" content="#090a0f" />
+
+  <!-- Open Graph / Social -->
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://reina-agent.github.io/" />
+  <meta property="og:title" content="Reina — 开源桌面 AI 智能体" />
+  <meta
+    property="og:description"
+    content="多智能体 DAG 协作、工作区持续会话、MCP 与 Skills 市场、自带模型与密钥，100% 本地运行。"
+  />
+  <meta property="og:image" content="https://reina-agent.github.io/assets/reina-logo-square.png" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="Reina — Open-Source Desktop AI Agent" />
+  <meta
+    name="twitter:description"
+    content="Multi-agent DAG collaboration, MCP & Skills marketplace, bring your own models. 100% local."
+  />
+  <meta name="twitter:image" content="https://reina-agent.github.io/assets/reina-logo-square.png" />
+
+  <!-- Favicons (Reina Built-in Portrait White Cat × 樱花甜莓) -->
+  <link rel="icon" type="image/svg+xml" href="./assets/reina-logo.svg" />
+  <link rel="icon" type="image/png" sizes="32x32" href="./assets/favicon-32.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="./assets/apple-touch-icon.png" />
+
+  <!-- Fonts with swap fallback -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="./css/styles.css" />
+</head>
+<body>
+  <!-- Ambient candy-aurora backdrop & architectural guide rails -->
+  <div class="ambient" aria-hidden="true">
+    <div class="ambient__orb ambient__orb--1"></div>
+    <div class="ambient__orb ambient__orb--2"></div>
+    <div class="ambient__orb ambient__orb--3"></div>
+    <div class="ambient__grid"></div>
+  </div>
+  <div class="guide-rail guide-rail--l" aria-hidden="true"></div>
+  <div class="guide-rail guide-rail--r" aria-hidden="true"></div>
+
+  <div class="page-shell">
+    <!-- Sticky Glass Header -->
+    <header class="site-header" id="siteHeader">
+      <div class="wrap">
+        <nav class="nav" aria-label="Primary">
+          <a class="brand" href="#top">
+            <img
+              class="brand__icon pixelated"
+              src="./assets/reina-logo.png"
+              alt="Reina Logo"
+              width="34"
+              height="34"
+            />
+            <span class="brand__name">Reina</span>
+            <span class="brand__ver" data-version-text>v0.0.34</span>
+          </a>
+
+          <ul class="nav__links">
+            <li><a href="#features" data-i18n="navFeatures">核心能力</a></li>
+            <li><a href="#cli" data-i18n="navCli">命令行与架构</a></li>
+            <li><a href="#ecosystem" data-i18n="navEcosystem">生态插件</a></li>
+            <li><a href="#learn" data-i18n="navLearn">源码课程</a></li>
+          </ul>
+
+          <div class="nav__actions">
+            <div class="lang-switch" role="group" aria-label="Language">
+              <button type="button" class="lang-switch__opt is-active" data-lang-btn="zh" aria-pressed="true">中</button>
+              <button type="button" class="lang-switch__opt" data-lang-btn="en" aria-pressed="false">EN</button>
+            </div>
+
+            <a
+              class="gh-pill"
+              href="https://github.com/Reina-Agent/Reina"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.7-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a10.98 10.98 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.39-5.26 5.67.41.36.78 1.06.78 2.13 0 1.54-.01 2.78-.01 3.16 0 .31.21.67.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z" />
+              </svg>
+              <span>GitHub</span>
+              <span class="gh-pill__stars" id="ghStarCount" hidden></span>
+            </a>
+
+            <a class="btn btn--primary btn--sm nav__cta-desk" href="#download">
+              <span data-i18n="navDownload">下载 Reina</span>
+              <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="m9 18 6-6-6-6" />
+              </svg>
+            </a>
+
+            <button
+              type="button"
+              class="burger"
+              id="drawerOpenBtn"
+              aria-label="Open navigation menu"
+              aria-expanded="false"
+              aria-controls="mobileDrawer"
+            >
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+                <path d="M4 7h16M4 12h16M4 17h16" />
+              </svg>
+            </button>
+          </div>
+        </nav>
+      </div>
+    </header>
+
+    <!-- Mobile Drawer -->
+    <div class="drawer" id="mobileDrawer" role="dialog" aria-modal="true" aria-label="Menu">
+      <div class="drawer__hd">
+        <a class="brand" href="#top">
+          <img class="brand__icon pixelated" src="./assets/reina-logo.png" alt="Reina" width="32" height="32" />
+          <span class="brand__name">Reina</span>
+        </a>
+        <button type="button" class="burger" id="drawerCloseBtn" aria-label="Close menu">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <path d="M18 6 6 18M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+      <div class="drawer__links">
+        <a href="#features" data-i18n="navFeatures">核心能力</a>
+        <a href="#cli" data-i18n="navCli">命令行与架构</a>
+        <a href="#ecosystem" data-i18n="navEcosystem">生态插件</a>
+        <a href="#learn" data-i18n="navLearn">源码课程</a>
+      </div>
+      <div class="drawer__ft">
+        <a class="btn btn--primary btn--lg" href="#download" data-i18n="navDownload">下载 Reina</a>
+        <a
+          class="btn btn--glass btn--lg"
+          href="https://github.com/Reina-Agent/Reina"
+          target="_blank"
+          rel="noopener noreferrer"
+        >GitHub · Reina-Agent/Reina</a>
+      </div>
+    </div>
+
+    <main id="top">
+      <!-- Hero -->
+      <section class="wrap hero">
+        <a
+          class="hero__eyebrow"
+          href="https://github.com/Reina-Agent/Reina/releases/latest"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <img class="pixelated" src="./assets/reina-logo.png" alt="" width="22" height="22" />
+          <span class="hero__eyebrow-dot" aria-hidden="true"></span>
+          <span data-i18n="eyebrowPrefix">开源桌面 AI 智能体 · AGPL-3.0</span>
+          <span style="font-family:var(--font-mono);color:var(--candy-mint)" data-version-text>v0.0.34</span>
+        </a>
+
+        <h1 class="hero__title">
+          <span data-i18n="heroLine1">本地桌面 AI 智能体</span>
+          <span class="shiny" data-i18n="heroLine2">一个工作区，一支协作团队。</span>
+        </h1>
+
+        <p class="hero__sub" data-i18n="heroSub">
+          围绕你的本地项目持续对话——理解代码、整理信息、推进多步骤任务；一双手不够用时，自动拆成子任务 DAG 调度多智能体协同收口。自带模型与 API Key，零云端后台。
+        </p>
+
+        <div class="hero__cta">
+          <a class="btn btn--primary btn--lg" id="heroPrimaryDownload" href="#download">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+              <polyline points="7 10 12 15 17 10" />
+              <line x1="12" y1="15" x2="12" y2="3" />
+            </svg>
+            <span id="heroPrimaryDownloadLabel" data-i18n="heroDownloadFallback">下载最新版 Reina</span>
+            <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="m9 18 6-6-6-6" />
+            </svg>
+          </a>
+
+          <a class="btn btn--glass btn--lg" href="#cli">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="4 17 10 11 4 5" />
+              <line x1="12" y1="19" x2="20" y2="19" />
+            </svg>
+            <span data-i18n="heroCliBtn">安装命令行 CLI</span>
+          </a>
+        </div>
+
+        <p class="hero__meta">
+          <span data-i18n="heroMetaPrefix">支持 macOS (Apple Silicon) · Windows 安装版与便携版 · Linux CLI ·</span>
+          <a
+            href="https://github.com/Reina-Agent/Reina/releases"
+            target="_blank"
+            rel="noopener noreferrer"
+            data-i18n="heroMetaReleases"
+          >查看全部版本</a>
+        </p>
+      </section>
+
+      <!-- macOS Glass Menubar Strip -->
+      <div class="menubar" aria-hidden="true">
+        <div class="wrap menubar__inner">
+          <div class="menubar__left">
+            <span class="menubar__brand">
+              <img class="pixelated" src="./assets/reina-logo.png" alt="" width="16" height="16" />
+              <span>Reina</span>
+            </span>
+            <span class="menubar__item" data-i18n="menubarWorkspace">工作区</span>
+            <span class="menubar__item" data-i18n="menubarAgents">智能体团队</span>
+            <span class="menubar__item" data-i18n="menubarPlugins">插件市场</span>
+            <span class="menubar__item" data-i18n="menubarSettings">设置</span>
+          </div>
+          <div class="menubar__right">
+            <span class="menubar__status">
+              <i></i>
+              <span data-i18n="menubarStatus">~/.reina · 仅本地运行</span>
+            </span>
+            <span class="menubar__clock" id="menubarClock">08:45</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Interactive Reina Desktop Window Showcase -->
+      <section class="wrap showcase-wrap">
+        <div class="showcase-frame">
+          <div class="desktop-window">
+            <!-- Left Sidebar -->
+            <aside class="dw-sidebar">
+              <div class="dw-traffic">
+                <div class="dw-dots" aria-hidden="true">
+                  <i style="background:#ff5f57"></i>
+                  <i style="background:#febc2e"></i>
+                  <i style="background:#28c840"></i>
+                </div>
+                <span class="dw-ws-pill">~/projects/reina</span>
+              </div>
+
+              <div class="dw-nav" role="tablist" aria-label="Reina Preview Modes">
+                <button type="button" class="dw-tab is-active" role="tab" aria-selected="true" data-dw-tab="dag">
+                  <span class="dw-tab__dot" style="background:var(--candy-violet)"></span>
+                  <span data-i18n="tabDag">多智能体团队</span>
+                  <span class="dw-tab__badge" data-i18n="tabDagBadge">3 Worker</span>
+                </button>
+                <button type="button" class="dw-tab" role="tab" aria-selected="false" data-dw-tab="workspace">
+                  <span class="dw-tab__dot" style="background:var(--candy-sky)"></span>
+                  <span data-i18n="tabWorkspace">工作区会话</span>
+                  <span class="dw-tab__badge" data-i18n="tabWorkspaceBadge">持久上下文</span>
+                </button>
+                <button type="button" class="dw-tab" role="tab" aria-selected="false" data-dw-tab="perm">
+                  <span class="dw-tab__dot" style="background:var(--candy-blush)"></span>
+                  <span data-i18n="tabPerm">权限审批</span>
+                  <span class="dw-tab__badge" data-i18n="tabPermBadge">待确认</span>
+                </button>
+                <button type="button" class="dw-tab" role="tab" aria-selected="false" data-dw-tab="demo">
+                  <span class="dw-tab__dot" style="background:var(--candy-cream)"></span>
+                  <span data-i18n="tabDemo">实机录制</span>
+                  <span class="dw-tab__badge" data-i18n="tabDemoBadge">GIF</span>
+                </button>
+              </div>
+
+              <div class="dw-sidebar-foot">
+                <img class="pixelated" src="./assets/reina-logo.png" alt="Reina" width="28" height="28" />
+                <div class="dw-sidebar-foot__meta">
+                  <div class="dw-sidebar-foot__name">Reina Desktop</div>
+                  <div class="dw-sidebar-foot__sub" data-i18n="dwFootSub">自带模型 · 零云端后台</div>
+                </div>
+              </div>
+            </aside>
+
+            <!-- Main Window Pane -->
+            <div class="dw-main">
+              <div class="dw-header">
+                <div class="dw-header__title">
+                  <span id="dwHeaderTitle" data-i18n="dwHeaderDag">Coordinator 编排会话</span>
+                  <span class="dw-header__chip" id="dwHeaderChip" data-i18n="dwChipDag">DAG + Phase Gate</span>
+                </div>
+                <div class="dw-header__model">
+                  <span style="width:6px;height:6px;border-radius:50%;background:var(--candy-mint);display:inline-block"></span>
+                  <span>BYOK · stdio IPC</span>
+                </div>
+              </div>
+
+              <div class="dw-body">
+                <!-- Panel 1: Multi-Agent DAG -->
+                <div class="dw-panel is-active" data-dw-panel="dag" role="tabpanel">
+                  <div class="mock-user" data-i18n="dagUser">
+                    把仓库里的 API 响应全部迁到新 Schema，顺手补齐单测并跑通验证。
+                  </div>
+                  <div class="mock-agent">
+                    <img class="mock-agent__av pixelated" src="./assets/reina-logo.png" alt="Reina" width="28" height="28" />
+                    <div class="mock-agent__content">
+                      <p class="mock-text" data-i18n-html="dagAgentIntro">
+                        已将目标拆分为 <strong>3 个并行分支</strong>，通过 <strong>Phase Gate</strong> 统一收口后交付：
+                      </p>
+                      <div class="dag-box">
+                        <div class="dag-box__top">
+                          <span class="dag-box__label">◆ <span data-i18n="dagLabel">Coordinator · 子任务 DAG</span></span>
+                          <button type="button" class="dag-replay-btn" id="dagReplayBtn" data-i18n="dagReplay">重放调度</button>
+                        </div>
+                        <div class="dag-grid">
+                          <div class="dag-node is-done" data-dag-node="0">
+                            <div class="dag-node__hd">
+                              <span class="dag-node__role" data-i18n="dagNode1Role">worker-schema</span>
+                              <span class="dag-node__state" data-i18n="dagStateDone">已收口 ✓</span>
+                            </div>
+                            <p class="dag-node__desc" data-i18n="dagNode1Desc">扫描 14 个路由文件并更新类型定义与响应结构</p>
+                          </div>
+                          <div class="dag-node is-done" data-dag-node="1">
+                            <div class="dag-node__hd">
+                              <span class="dag-node__role" data-i18n="dagNode2Role">worker-client</span>
+                              <span class="dag-node__state" data-i18n="dagStateDone">已收口 ✓</span>
+                            </div>
+                            <p class="dag-node__desc" data-i18n="dagNode2Desc">同步适配前端调用方与边界空值校验</p>
+                          </div>
+                          <div class="dag-node is-done" data-dag-node="2">
+                            <div class="dag-node__hd">
+                              <span class="dag-node__role" data-i18n="dagNode3Role">worker-verify</span>
+                              <span class="dag-node__state" data-i18n="dagStateDone">已收口 ✓</span>
+                            </div>
+                            <p class="dag-node__desc" data-i18n="dagNode3Desc">补写回归测试用例并执行 vitest 全量检查</p>
+                          </div>
+                        </div>
+                        <div class="dag-gate" id="dagGate">
+                          <span data-i18n="dagGateText">Phase Gate 已全部通过 · 3/3 分支合入，无卡死无提前收尾</span>
+                          <code>gate:closed</code>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Panel 2: Workspace Session -->
+                <div class="dw-panel" data-dw-panel="workspace" role="tabpanel">
+                  <div class="mock-user" data-i18n="wsUser">
+                    帮我检查 agent-host 和渲染层之间的 IPC 通道有没有遗漏超长消息处理。
+                  </div>
+                  <div class="compact-pill">
+                    <span>✦</span>
+                    <span data-i18n="wsCompact">长会话已完成上下文压缩 · 原始目标与关键约束已锁定保留</span>
+                  </div>
+                  <div class="mock-agent">
+                    <img class="mock-agent__av pixelated" src="./assets/reina-logo.png" alt="Reina" width="28" height="28" />
+                    <div class="mock-agent__content">
+                      <p class="mock-text" data-i18n-html="wsAgentText">
+                        已读取 <strong>agent-host/src/index.ts</strong> 与 preload 桥接层：确认主进程通过 JSON-line stdio 与子进程通信，单条工具输出已做截断保护，建议补充两处流式背压测试：
+                      </p>
+                      <div class="tool-card">
+                        <div class="tool-card__hd">
+                          <span>read_file · packages/agent-host/src/client.ts</span>
+                          <span class="tool-card__tag" data-i18n="wsDiffTag">只读分析 · 未写入磁盘</span>
+                        </div>
+                        <pre class="tool-card__code"><code><span class="diff-del">- const MAX_FRAME = 1024 * 1024;</span>
+<span class="diff-add">+ const MAX_FRAME = 4 * 1024 * 1024; // bounded JSON-line framing</span>
+<span class="diff-add">+ expect(stream.truncated).toBe(false);</span></code></pre>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Panel 3: Interactive Permission Gate -->
+                <div class="dw-panel" data-dw-panel="perm" role="tabpanel">
+                  <div class="mock-agent">
+                    <img class="mock-agent__av pixelated" src="./assets/reina-logo.png" alt="Reina" width="28" height="28" />
+                    <div class="mock-agent__content">
+                      <p class="mock-text" data-i18n="permAgentText">
+                        准备在当前工作区执行测试命令并查看差异。该操作会启动本地子进程，需要你的确认：
+                      </p>
+                      <div class="perm-box">
+                        <div class="perm-box__hd">
+                          <span class="perm-box__title">🛡️ <span data-i18n="permTitle">权限确认 · 执行本地 Shell 命令</span></span>
+                          <span class="tag" data-i18n="permScope">工作区：~/projects/reina</span>
+                        </div>
+                        <div class="perm-box__cmd">$ npm run test -- packages/core/src/engine.test.ts</div>
+                        <div class="perm-box__actions">
+                          <button type="button" class="perm-btn perm-btn--allow" id="permAllowBtn" data-i18n="permAllow">允许本次执行</button>
+                          <button type="button" class="perm-btn perm-btn--deny" id="permDenyBtn" data-i18n="permDeny">拒绝并暂停</button>
+                        </div>
+                        <div class="perm-result" id="permResult" role="status" aria-live="polite"></div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Panel 4: Real Demo GIF -->
+                <div class="dw-panel" data-dw-panel="demo" role="tabpanel">
+                  <div class="demo-stage">
+                    <img
+                      src="./assets/demo.gif"
+                      alt="Reina reading a local project and answering"
+                      loading="lazy"
+                    />
+                  </div>
+                </div>
+              </div>
+
+              <div class="dw-composer" aria-hidden="true">
+                <span class="dw-composer__input" data-i18n="composerPlaceholder">输入目标、拖入本地文件，或 @ 呼出工作区上下文…</span>
+                <div class="dw-composer__pills">
+                  <span class="dw-mini-pill" data-i18n="composerPill1">BYOK 模型</span>
+                  <span class="dw-mini-pill" data-i18n="composerPill2">MCP &amp; Skills</span>
+                  <span class="dw-send-ring">
+                    <span>
+                      <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M12 19V5M5 12l7-7 7 7" />
+                      </svg>
+                    </span>
+                  </span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Core Capabilities Bento Grid -->
+      <section class="section" id="features">
+        <div class="wrap">
+          <div class="section__head" data-reveal>
+            <div class="section__kicker" data-i18n="featKicker">CORE CAPABILITIES</div>
+            <h2 class="section__title" data-i18n="featTitle">为真实本地工作流打磨的六大核心能力</h2>
+            <p class="section__desc" data-i18n="featDesc">
+              不是套壳浏览器标签页，而是原生贴合你的文件系统、终端工具与多窗口节奏的桌面智能体。
+            </p>
+          </div>
+
+          <div class="bento">
+            <!-- 1. Workspace Sessions -->
+            <article class="card" data-reveal>
+              <div class="card__icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z" />
+                </svg>
+              </div>
+              <h3 class="card__title" data-i18n="f1Title">工作区级持续会话</h3>
+              <p class="card__body" data-i18n="f1Body">
+                围绕本地项目、文件与任务持续推进。长会话经过上下文压缩也不忘最初目标，全部会话本地持久化，随时暂停、随时无缝接续。
+              </p>
+              <div class="card__code-pill">
+                <span class="tag">Context Compaction</span>
+                <span class="tag">Local JSONL</span>
+              </div>
+            </article>
+
+            <!-- 2. Multi-Agent Team -->
+            <article class="card" data-reveal>
+              <div class="card__icon card__icon--violet">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="12" cy="5" r="2.5" />
+                  <circle cx="5" cy="19" r="2.5" />
+                  <circle cx="19" cy="19" r="2.5" />
+                  <path d="M10.5 7.2 6.5 16.5M13.5 7.2l4 9.3M7.5 19h9" />
+                </svg>
+              </div>
+              <h3 class="card__title" data-i18n="f2Title">多智能体团队模式</h3>
+              <p class="card__body" data-i18n="f2Body">
+                协调者（Coordinator）把复杂目标拆成子任务 DAG，由 Phase Gate 阶段关卡驱动多个 Worker 智能体并行推进，所有分支收口才算完成。
+              </p>
+              <div class="card__code-pill">
+                <span class="tag">Subtask DAG</span>
+                <span class="tag">Phase Gate</span>
+              </div>
+            </article>
+
+            <!-- 3. MCP & Skills -->
+            <article class="card" data-reveal>
+              <div class="card__icon card__icon--mint">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M12 2 2 7l10 5 10-5-10-5Z" />
+                  <path d="m2 17 10 5 10-5" />
+                  <path d="m2 12 10 5 10-5" />
+                </svg>
+              </div>
+              <h3 class="card__title" data-i18n="f3Title">MCP &amp; Skills 内置市场</h3>
+              <p class="card__body" data-i18n="f3Body">
+                通过内置目录一键接入 MCP 服务器与扩展技能；智能体甚至能在任务中途按需搜索并安装新技能。兼容 .reina-plugin、.claude-plugin 与 .codex-plugin。
+              </p>
+              <div class="card__code-pill">
+                <span class="tag">MCP</span>
+                <span class="tag">Skills</span>
+                <span class="tag">Self-Install</span>
+              </div>
+            </article>
+
+            <!-- 4. BYOK -->
+            <article class="card" data-reveal>
+              <div class="card__icon card__icon--cream">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="8" cy="15" r="4" />
+                  <path d="m10.85 12.15 9.15-9.15M17 6l3 3M14 9l2 2" />
+                </svg>
+              </div>
+              <h3 class="card__title" data-i18n="f4Title">自带模型与密钥（BYOK）</h3>
+              <p class="card__body" data-i18n="f4Body">
+                任意模型 Provider 自由配置、按会话随时切换。API Key 仅保存在本机 ~/.reina/，绝不进入界面渲染层，不经过任何厂商后台。
+              </p>
+              <div class="card__code-pill">
+                <span class="tag">~/.reina/</span>
+                <span class="tag">Zero Cloud</span>
+              </div>
+            </article>
+
+            <!-- 5. Permissions + 6. Interactive 128 Pixel Icon Studio -->
+            <article class="card card--span8" data-reveal>
+              <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap">
+                <div style="display:flex;align-items:center;gap:12px">
+                  <div class="card__icon card__icon--blush">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <rect x="3" y="3" width="18" height="18" rx="4" />
+                      <path d="M9 9h.01M15 9h.01M9.5 14.5c1.2 1 3.8 1 5 0" />
+                    </svg>
+                  </div>
+                  <h3 class="card__title" data-i18n="f6Title">多窗口桌面 &amp; 128 种像素猫图标</h3>
+                </div>
+                <button type="button" class="btn btn--glass btn--sm" id="studioExportBtn">
+                  <span data-i18n="studioSaveBtn">导出 PNG</span>
+                </button>
+              </div>
+
+              <p class="card__body" data-i18n="f6Body">
+                聊天、工作区与设置清晰分区，支持应用内自动更新。内置程序化像素引擎，2 种构图 × 8 只猫咪 × 8 种背景自由搭配——下方直接试玩：
+              </p>
+
+              <div class="icon-studio">
+                <div class="icon-studio__stage">
+                  <canvas
+                    class="icon-studio__canvas pixelated"
+                    id="iconStudioCanvas"
+                    width="224"
+                    height="224"
+                    aria-label="Reina interactive pixel icon preview"
+                  ></canvas>
+                  <span class="icon-studio__caption" id="iconStudioCaption">特写 · 白猫 × 樱花甜莓</span>
+                </div>
+                <div class="icon-studio__controls">
+                  <div class="studio-row">
+                    <div class="studio-row__label">
+                      <span data-i18n="studioStyleLabel">构图</span>
+                    </div>
+                    <div class="swatch-list" id="studioStyleToggle"></div>
+                  </div>
+                  <div class="studio-row">
+                    <div class="studio-row__label">
+                      <span data-i18n="studioCatLabel">猫咪配色</span>
+                    </div>
+                    <div class="swatch-list" id="studioCatSwatches"></div>
+                  </div>
+                  <div class="studio-row">
+                    <div class="studio-row__label">
+                      <span data-i18n="studioBgLabel">像素背景</span>
+                    </div>
+                    <div class="swatch-list" id="studioBgSwatches"></div>
+                  </div>
+                </div>
+              </div>
+            </article>
+
+            <!-- Permissioned & Transparent full-width card -->
+            <article class="card" style="grid-column:span 12" data-reveal>
+              <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:20px;flex-wrap:wrap">
+                <div style="max-width:46rem;display:flex;flex-direction:column;gap:10px">
+                  <div class="card__icon card__icon--mint">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z" />
+                      <path d="m9 12 2 2 4-4" />
+                    </svg>
+                  </div>
+                  <h3 class="card__title" data-i18n="f5Title">权限审批与透明可控</h3>
+                  <p class="card__body" data-i18n="f5Body">
+                    所有具副作用的操作走清晰权限确认；全过程工具调用与推理状态实时可见、可暂停、可继续，并原生尊重系统的「减少动态效果」设置。
+                  </p>
+                </div>
+                <div class="card__code-pill" style="margin-top:0;align-self:center">
+                  <span class="tag">Approval Prompt</span>
+                  <span class="tag">Pause / Resume</span>
+                  <span class="tag">prefers-reduced-motion</span>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- CLI & Local Architecture -->
+      <section class="section" id="cli">
+        <div class="wrap">
+          <div class="section__head" data-reveal>
+            <div class="section__kicker" data-i18n="cliKicker">CLI &amp; ARCHITECTURE</div>
+            <h2 class="section__title" data-i18n="cliTitle">桌面端与命令行同源，100% 运行在你的本机</h2>
+            <p class="section__desc" data-i18n="cliDesc">
+              独立 CLI 仅单个可执行文件、零外部依赖，和桌面端共用 ~/.reina 配置与模型。没有产品级 HTTP 服务，也没有云端中转。
+            </p>
+          </div>
+
+          <div class="split">
+            <!-- CLI Panel -->
+            <div class="panel-card" data-reveal>
+              <div>
+                <h3 class="card__title" data-i18n="cliCardTitle">reina 命令行</h3>
+                <p class="card__body" style="margin-top:6px" data-i18n="cliCardSub">
+                  支持 macOS、Linux 与 Windows，用 reina update 一键更新。
+                </p>
+              </div>
+
+              <div class="cli-tabs" role="tablist" aria-label="CLI Platform">
+                <button type="button" class="cli-tab is-active" role="tab" aria-selected="true" data-cli-tab="unix">macOS / Linux</button>
+                <button type="button" class="cli-tab" role="tab" aria-selected="false" data-cli-tab="win">Windows PowerShell</button>
+              </div>
+
+              <div class="code-block">
+                <span class="code-block__prompt">$</span><code id="cliInstallCmd">curl -fsSL https://github.com/Reina-Agent/Reina/releases/latest/download/install.sh | sh</code>
+                <button type="button" class="copy-btn" id="cliCopyBtn" aria-label="Copy install command">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <rect x="9" y="9" width="13" height="13" rx="2" />
+                    <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+                  </svg>
+                </button>
+              </div>
+
+              <div class="cli-cmds">
+                <div class="cli-cmd">
+                  <code>reina</code>
+                  <span data-i18n="cliCmd1Desc">交互式终端界面（TUI）</span>
+                </div>
+                <div class="cli-cmd">
+                  <code>reina -p "..."</code>
+                  <span data-i18n="cliCmd2Desc">无头脚本与流水线调用</span>
+                </div>
+                <div class="cli-cmd">
+                  <code>reina acp</code>
+                  <span data-i18n="cliCmd3Desc">接入支持 ACP 的代码编辑器</span>
+                </div>
+                <div class="cli-cmd">
+                  <code>reina update</code>
+                  <span data-i18n="cliCmd4Desc">独立二进制原地更新</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Architecture Stack Panel -->
+            <div class="panel-card" data-reveal>
+              <div>
+                <h3 class="card__title" data-i18n="archCardTitle">架构一览</h3>
+                <p class="card__body" style="margin-top:6px" data-i18n="archCardSub">
+                  渲染层与密钥严格隔离，所有工具调用均在本地受控进程内完成。
+                </p>
+              </div>
+
+              <div class="arch-stack">
+                <div class="arch-layer">
+                  <span class="arch-layer__name" data-i18n="archL1">渲染层（聊天 / 工作区 / 设置窗口）</span>
+                  <span class="arch-layer__tech">React + Tailwind v4</span>
+                </div>
+                <div class="arch-arrow">↓</div>
+                <div class="arch-layer">
+                  <span class="arch-layer__name" data-i18n="archL2">预加载安全桥</span>
+                  <span class="arch-layer__tech">Electron Preload</span>
+                </div>
+                <div class="arch-arrow">↓</div>
+                <div class="arch-layer">
+                  <span class="arch-layer__name" data-i18n="archL3">主进程 IPC 与权限路由</span>
+                  <span class="arch-layer__tech">Electron Main</span>
+                </div>
+                <div class="arch-arrow">↓</div>
+                <div class="arch-layer">
+                  <span class="arch-layer__name" data-i18n="archL4">独立子进程通信</span>
+                  <span class="arch-layer__tech">agent-host · JSON-line stdio</span>
+                </div>
+                <div class="arch-arrow">↓</div>
+                <div class="arch-layer">
+                  <span class="arch-layer__name" data-i18n="archL5">核心编排与上下文压缩引擎</span>
+                  <span class="arch-layer__tech">AgentEngine + DAG</span>
+                </div>
+                <div class="arch-arrow">↓</div>
+                <div class="arch-layer">
+                  <span class="arch-layer__name" data-i18n="archL6">自带模型与本地工具</span>
+                  <span class="arch-layer__tech">BYOK Providers · MCP · FS</span>
+                </div>
+              </div>
+
+              <div class="privacy-callout">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="3" y="11" width="18" height="11" rx="2" />
+                  <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+                </svg>
+                <span data-i18n="archPrivacy">
+                  零产品级 HTTP 服务、零云端后台：所有会话记录、配置与 API Key 均留在你的本机 ~/.reina/ 目录。
+                </span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Official Ecosystem & learn-agent -->
+      <section class="section" id="ecosystem">
+        <div class="wrap">
+          <div class="section__head" data-reveal>
+            <div class="section__kicker" data-i18n="ecoKicker">ECOSYSTEM &amp; INTERNALS</div>
+            <h2 class="section__title" data-i18n="ecoTitle">官方插件生态，以及从真实源码提炼的 15 篇课程</h2>
+            <p class="section__desc" data-i18n="ecoDesc">
+              所有插件开源托管在 Reina-Agent 组织下，在 Reina 插件页或命令行里一键浏览安装。
+            </p>
+          </div>
+
+          <div class="eco-grid">
+            <a
+              class="eco-card"
+              href="https://github.com/Reina-Agent/plugins/tree/main/cua"
+              target="_blank"
+              rel="noopener noreferrer"
+              data-reveal
+            >
+              <div class="eco-card__top">
+                <span class="eco-card__name">Cua Driver</span>
+                <span class="eco-card__repo">plugins/cua</span>
+              </div>
+              <p class="eco-card__desc" data-i18n="p1Desc">
+                通过 Cua Driver 在后台观察并操控本机桌面应用（macOS / Windows / Linux），无需抢占你的鼠标光标。
+              </p>
+              <span class="eco-card__link">
+                <span data-i18n="ecoLinkView">查看仓库</span> →
+              </span>
+            </a>
+
+            <a
+              class="eco-card"
+              href="https://github.com/Reina-Agent/plugins/tree/main/ego"
+              target="_blank"
+              rel="noopener noreferrer"
+              data-reveal
+            >
+              <div class="eco-card__top">
+                <span class="eco-card__name">ego lite</span>
+                <span class="eco-card__repo">plugins/ego</span>
+              </div>
+              <p class="eco-card__desc" data-i18n="p2Desc">
+                接入专为 Agent 设计的 ego lite 浏览器，复用你的已登录会话，同时不打扰你日常打开的标签页。
+              </p>
+              <span class="eco-card__link">
+                <span data-i18n="ecoLinkView">查看仓库</span> →
+              </span>
+            </a>
+
+            <a
+              class="eco-card"
+              href="https://github.com/Reina-Agent/reina-magpie"
+              target="_blank"
+              rel="noopener noreferrer"
+              data-reveal
+            >
+              <div class="eco-card__top">
+                <span class="eco-card__name">reina-magpie</span>
+                <span class="eco-card__repo">Reina-Agent/reina-magpie</span>
+              </div>
+              <p class="eco-card__desc" data-i18n="p3Desc">
+                将 Reina 作为智能体接入 Magpie，与 Claude Code、Codex 同台切换模型并共享指令、MCP 与技能库。
+              </p>
+              <span class="eco-card__link">
+                <span data-i18n="ecoLinkView">查看仓库</span> →
+              </span>
+            </a>
+          </div>
+
+          <div class="learn-banner" id="learn" data-reveal>
+            <div class="learn-banner__body">
+              <div class="section__kicker" style="margin-bottom:0" data-i18n="learnKicker">OPEN INTERNALS · 15 LESSONS</div>
+              <h3 class="learn-banner__title" data-i18n="learnTitle">看懂它怎么写的 —— learn-agent</h3>
+              <p class="learn-banner__desc" data-i18n="learnDesc">
+                想知道现代 Coding Agent 内部究竟怎么实现？Reina 的核心机制——Agent 循环、上下文压缩、Prompt Cache 命中工程、子代理看门狗、权限审批与 Provider 兼容层——全部拆解成 15 篇可运行的零依赖课程。
+              </p>
+            </div>
+            <a
+              class="btn btn--primary btn--lg"
+              href="https://github.com/7-e1even/learn-agent"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <span data-i18n="learnBtn">阅读 learn-agent 课程</span>
+              <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="m9 18 6-6-6-6" />
+              </svg>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- Download Matrix -->
+      <section class="section" id="download">
+        <div class="wrap">
+          <div class="dl-box" data-reveal>
+            <div class="dl-box__top">
+              <div class="dl-box__brand">
+                <img class="pixelated" src="./assets/reina-logo.png" alt="Reina" width="56" height="56" />
+                <div>
+                  <h2 class="dl-box__title" data-i18n="dlTitle">立即下载 Reina</h2>
+                  <p class="dl-box__sub">
+                    <span data-i18n="dlSubPrefix">当前最新版本</span>
+                    <strong style="font-family:var(--font-mono);color:var(--candy-mint)" data-version-text>v0.0.34</strong>
+                    <span data-i18n="dlSubSuffix">· 支持应用内自动更新 · AGPL-3.0 开源协议</span>
+                  </p>
+                </div>
+              </div>
+              <a
+                class="btn btn--glass"
+                href="https://github.com/Reina-Agent/Reina/releases"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <span>GitHub Releases</span>
+              </a>
+            </div>
+
+            <div class="dl-grid">
+              <!-- macOS -->
+              <div class="dl-card" data-dl-os="mac">
+                <div class="dl-card__hd">
+                  <span class="dl-card__os">
+                    <svg viewBox="0 0 384 512" fill="currentColor" aria-hidden="true">
+                      <path d="M318.7 268.7c-.2-36.7 16.4-64.4 50-84.8-18.8-26.9-47.2-41.7-84.7-44.6-35.5-2.8-74.3 20.7-88.5 20.7-15 0-49.4-19.7-76.4-19.7C63.3 141.2 4 184.8 4 273.5q0 39.3 14.4 81.2c12.8 36.7 59 126.7 107.2 125.2 25.2-.6 43-17.9 75.8-17.9 31.8 0 48.3 17.9 76.4 17.9 48.6-.7 90.4-82.5 102.6-119.3-65.2-30.7-61.7-90-61.7-91.9zm-56.6-164.2c27.3-32.4 24.8-61.9 24-72.5-24.1 1.4-52 16.4-67.9 34.9-17.5 19.8-27.8 44.3-25.6 71.9 26.1 2 49.9-11.4 69.5-34.3z" />
+                    </svg>
+                    <span data-i18n="dlMacTitle">macOS</span>
+                  </span>
+                  <span class="dl-card__rec" data-i18n="dlRecBadge" hidden>推荐</span>
+                </div>
+                <p class="dl-card__meta" data-i18n="dlMacMeta">Apple Silicon (arm64) · 原生 DMG 安装包</p>
+                <div class="dl-card__links">
+                  <a class="btn btn--primary" id="dlMacDmg" href="https://github.com/Reina-Agent/Reina/releases/download/v0.0.34/Reina-0.0.34-mac-arm64.dmg">
+                    <span data-i18n="dlMacBtn">下载 .dmg 安装包</span>
+                  </a>
+                  <a class="dl-card__alt" id="dlMacZip" href="https://github.com/Reina-Agent/Reina/releases/download/v0.0.34/Reina-0.0.34-mac-arm64.zip" data-i18n="dlMacAlt">
+                    或下载 .zip 压缩包
+                  </a>
+                </div>
+              </div>
+
+              <!-- Windows -->
+              <div class="dl-card" data-dl-os="win">
+                <div class="dl-card__hd">
+                  <span class="dl-card__os">
+                    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                      <path d="M3 5.5 10.5 4.4v7.1H3V5.5Zm8.5-1.2L21 3v8.5h-9.5V4.3ZM3 12.5h7.5v7.1L3 18.5v-6Zm8.5 0H21V21l-9.5-1.3v-7.2Z" />
+                    </svg>
+                    <span data-i18n="dlWinTitle">Windows</span>
+                  </span>
+                  <span class="dl-card__rec" data-i18n="dlRecBadge" hidden>推荐</span>
+                </div>
+                <p class="dl-card__meta" data-i18n="dlWinMeta">Windows x64 · 标准安装包与免安装便携版</p>
+                <div class="dl-card__links">
+                  <a class="btn btn--primary" id="dlWinExe" href="https://github.com/Reina-Agent/Reina/releases/download/v0.0.34/Reina-0.0.34-win-x64.exe">
+                    <span data-i18n="dlWinBtn">下载安装版 (.exe)</span>
+                  </a>
+                  <a class="dl-card__alt" id="dlWinPortable" href="https://github.com/Reina-Agent/Reina/releases/download/v0.0.34/Reina-0.0.34-portable-x64.exe" data-i18n="dlWinAlt">
+                    或下载便携版 (portable.exe)
+                  </a>
+                </div>
+              </div>
+
+              <!-- CLI -->
+              <div class="dl-card" data-dl-os="linux">
+                <div class="dl-card__hd">
+                  <span class="dl-card__os">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <polyline points="4 17 10 11 4 5" />
+                      <line x1="12" y1="19" x2="20" y2="19" />
+                    </svg>
+                    <span data-i18n="dlCliTitle">独立 CLI</span>
+                  </span>
+                  <span class="dl-card__rec" data-i18n="dlRecBadge" hidden>推荐</span>
+                </div>
+                <p class="dl-card__meta" data-i18n="dlCliMeta">macOS / Linux / Windows · 单文件零依赖</p>
+                <div class="dl-card__links">
+                  <button type="button" class="btn btn--glass" id="dlCliCopyBtn">
+                    <span data-i18n="dlCliBtn">查看安装命令</span>
+                  </button>
+                  <a
+                    class="dl-card__alt"
+                    href="https://github.com/Reina-Agent/Reina/releases/latest"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    data-i18n="dlCliAlt"
+                  >前往 GitHub Releases 全部资产</a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+      <div class="wrap footer__inner">
+        <div class="footer__left">
+          <img class="pixelated" src="./assets/reina-logo.png" alt="Reina" width="28" height="28" />
+          <span class="footer__copy" data-i18n="footerLicense">AGPL-3.0 开源许可 · Copyright © 2026 7-e1even</span>
+        </div>
+
+        <div class="footer__links">
+          <a href="https://github.com/Reina-Agent" target="_blank" rel="noopener noreferrer" data-i18n="footerOrg">Reina-Agent 组织</a>
+          <a href="https://github.com/Reina-Agent/Reina/releases" target="_blank" rel="noopener noreferrer" data-i18n="footerReleases">发行版本</a>
+          <a href="https://github.com/Reina-Agent/plugins" target="_blank" rel="noopener noreferrer" data-i18n="footerPlugins">官方插件</a>
+          <a href="https://github.com/7-e1even/learn-agent" target="_blank" rel="noopener noreferrer" data-i18n="footerLearn">源码课程</a>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <script type="module" src="./js/app.js"></script>
+</body>
+</html>
